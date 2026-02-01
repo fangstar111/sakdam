@@ -3,13 +3,348 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Sakda Tools</title>
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+      :root {
+        --primary: 221.2 83.2% 53.3%;
+        --background: 222.2 84% 4.9%;
+        --foreground: 210 40% 98%;
+        --card: 222.2 84% 4.9%;
+        --card-foreground: 210 40% 98%;
+        --muted: 217.2 32.6% 17.5%;
+        --muted-foreground: 215 20.2% 65.1%;
+        --border: 217.2 32.6% 17.5%;
+      }
+
+      body {
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: 'Inter', sans-serif;
+      }
+
+      .font-display { font-family: 'Poppins', sans-serif; }
+      
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .glass:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(59, 130, 246, 0.5);
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      }
+
+      .tool-card {
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .tool-card:active {
+        transform: scale(0.96);
+      }
+
+      @keyframes slide {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(0%); }
+      }
+      .animate-slide { animation: slide 25s linear infinite; }
+      .animate-slide-reverse { animation: slide 25s linear infinite reverse; }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+      /* Modal animation */
+      .modal-animate {
+        animation: modalScale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      @keyframes modalScale {
+        from { opacity: 0; transform: scale(0.9) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      
+      /* FB Review section text color */
+      .fb-review-header h3, .fb-review-header p {
+        color: white !important;
+      }
+    </style>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="min-h-screen relative overflow-x-hidden selection:bg-blue-500/30">
+    
+    <!-- Animated Background Text -->
+    <div class="fixed inset-0 pointer-events-none opacity-[0.03] z-0 overflow-hidden select-none">
+      <div class="absolute inset-0 flex flex-col justify-around rotate-[-12deg] scale-150">
+        <div class="whitespace-nowrap text-[8vw] font-black uppercase tracking-tighter animate-slide">
+          SAKDA MONGKOL SAKDA MONGKOL SAKDA MONGKOL SAKDA MONGKOL SAKDA MONGKOL
+        </div>
+        <div class="whitespace-nowrap text-[8vw] font-black uppercase tracking-tighter animate-slide-reverse">
+          SAKDA MONGKOL SAKDA MONGKOL SAKDA MONGKOL SAKDA MONGKOL SAKDA MONGKOL
+        </div>
+        <div class="whitespace-nowrap text-[8vw] font-black uppercase tracking-tighter animate-slide">
+          SAKDA MONGKOL SAKDA MONGKOL SAKDA MONGKOL SAKDA MONGKOL SAKDA MONGKOL
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-4 py-12 flex flex-col min-h-screen max-w-5xl">
+      <!-- Header -->
+      <header class="flex flex-col md:flex-row items-start md:items-center justify-between mb-16 gap-6 fade-in" style="animation-delay: 0.1s">
+        <div>
+          <h1 class="text-6xl font-display font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-white/40 tracking-tight">
+            Sakda Tools
+          </h1>
+          <p class="text-blue-400/80 mt-3 text-xl font-medium">เครื่องมือปรับแต่งและจัดการอุปกรณ์</p>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex justify-center flex-1 pb-24">
+        <div class="w-full space-y-12">
+          
+          <!-- Search -->
+          <div class="relative group fade-in" style="animation-delay: 0.2s">
+            <div class="absolute inset-y-0 left-5 flex items-center pointer-events-none">
+              <i data-lucide="search" class="w-6 h-6 text-white/30 group-focus-within:text-blue-500 transition-colors"></i>
+            </div>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="ค้นหาเครื่องมือที่ต้องการ..."
+              class="w-full pl-14 pr-6 h-16 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-2xl text-xl font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all duration-300"
+            />
+          </div>
+
+          <!-- Comparison -->
+          <div class="flex flex-col md:flex-row items-center justify-center gap-12 mb-16 fade-in" style="animation-delay: 0.3s">
+            <div class="flex flex-col items-center gap-6 group">
+              <span class="px-5 py-1.5 rounded-full bg-red-500/10 text-red-500 text-xs font-black tracking-widest border border-red-500/20 uppercase transition-all group-hover:bg-red-500/20">BEFORE</span>
+              <div class="relative w-[240px] rounded-[40px] overflow-hidden shadow-2xl border border-white/10 transition-transform duration-500 group-hover:scale-105">
+                <img src="https://help.apple.com/assets/690D16458DE07E4DD30E20CD/690D1649D1137572E20F2CE6/en_US/03e34ea502381dc340c31df9b0693a02.png" alt="Before" class="w-full h-auto">
+              </div>
+            </div>
+            <div class="relative">
+                <i data-lucide="arrow-right" class="hidden md:block w-10 h-10 text-blue-500 animate-pulse"></i>
+                <i data-lucide="arrow-down" class="md:hidden w-10 h-10 text-blue-500 animate-pulse"></i>
+            </div>
+            <div class="flex flex-col items-center gap-6 group">
+              <span class="px-5 py-1.5 rounded-full bg-green-500/10 text-green-500 text-xs font-black tracking-widest border border-green-500/20 uppercase transition-all group-hover:bg-green-500/20">AFTER</span>
+              <div class="relative w-[240px] rounded-[40px] overflow-hidden shadow-2xl border border-white/10 bg-black transition-transform duration-500 group-hover:scale-105">
+                <img src="assets/after-ios-MHBAPEi9.jpg" alt="After" class="w-full h-auto opacity-90">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tools Section -->
+          <section class="glass rounded-[32px] p-10 shadow-2xl fade-in" style="animation-delay: 0.4s">
+            <div class="flex items-center gap-4 mb-8">
+              <div class="p-2.5 bg-blue-500/20 rounded-xl">
+                <i data-lucide="compass" class="text-blue-400 w-7 h-7"></i>
+              </div>
+              <h2 class="text-3xl font-bold tracking-tight">เครื่องมือหลัก</h2>
+            </div>
+            <div id="tools-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Tools will be injected here -->
+            </div>
+          </section>
+
+          <!-- Facebook Review -->
+          <section class="glass rounded-[32px] p-10 shadow-2xl relative overflow-hidden fade-in" style="animation-delay: 0.5s">
+            <div class="flex items-center gap-4 mb-8">
+              <div class="p-2.5 bg-yellow-500/20 rounded-xl">
+                <i data-lucide="star" class="text-yellow-500 w-7 h-7 fill-yellow-500"></i>
+              </div>
+              <h2 class="text-3xl font-bold tracking-tight">เครดิต & รีวิวการใช้งาน</h2>
+            </div>
+            <div class="bg-white/5 rounded-2xl p-8 border border-white/5">
+              <div class="flex items-center gap-5 mb-8 fb-review-header">
+                <div class="p-3 bg-blue-600/20 rounded-full">
+                    <i data-lucide="facebook" class="w-8 h-8 text-blue-500"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-1">รีวิวจากผู้ใช้งานจริง</h3>
+                    <p class="text-sm opacity-60">Verified Social Credit</p>
+                </div>
+              </div>
+              <div class="flex justify-center mb-8 overflow-hidden rounded-2xl bg-black/40 border border-white/5 shadow-inner">
+                <iframe 
+                  src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid0MkDrmZg4rc8fgnH6niJQjTK9WSTY9FA1sKz3ur6gg6tebyp4TayjJ42zSc2wu5W7l%26id%3D61585498220516&show_text=true&width=500" 
+                  width="100%" 
+                  height="521" 
+                  style="border:none;overflow:hidden;filter: brightness(0.9) contrast(1.1);" 
+                  scrolling="no" 
+                  frameborder="0" 
+                  allowfullscreen="true" 
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                </iframe>
+              </div>
+              <a href="https://www.facebook.com/61585498220516" target="_blank" class="tool-card flex items-center justify-center gap-3 w-full h-14 bg-blue-600 hover:bg-blue-500 text-white font-bold text-lg rounded-2xl transition-all shadow-lg shadow-blue-600/30">
+                <i data-lucide="facebook" class="w-6 h-6"></i>
+                ดูโพสต์ต้นฉบับ
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="password-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden">
+      <div class="glass w-full max-w-[360px] rounded-[40px] p-10 text-center modal-animate">
+        <div class="w-16 h-16 bg-blue-500/20 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-inner border border-blue-500/30">
+          <i data-lucide="lock" class="w-8 h-8 text-blue-500"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">ยืนยันรหัสผ่าน</h3>
+        <p class="text-base text-white/50 mb-8">กรุณาใส่รหัสผ่าน 6 หลักเพื่อเข้าถึงลิงก์</p>
+        <input 
+          id="password-input" 
+          type="password" 
+          placeholder="••••••" 
+          maxlength="6"
+          class="w-full h-16 bg-white/10 border border-white/10 rounded-2xl text-center text-3xl tracking-[0.5em] focus:ring-4 focus:ring-blue-500/30 focus:border-blue-500/50 outline-none mb-8 transition-all font-mono"
+        >
+        <div class="grid grid-cols-2 gap-4">
+          <button onclick="closeModal()" class="h-14 rounded-2xl font-semibold text-white/70 hover:bg-white/10 transition-all active:scale-95">ยกเลิก</button>
+          <button onclick="verifyPassword()" class="h-14 rounded-2xl font-bold bg-blue-600 text-white shadow-xl shadow-blue-600/40 hover:bg-blue-500 transition-all active:scale-95">เข้าสู่ระบบ</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tools = [
+        {
+          id: "3utools",
+          title: "3uTools Official",
+          description: "เว็บไซต์หลักสำหรับการจัดการอุปกรณ์ iOS",
+          url: "https://www.3u.com/",
+          logo: "https://www.3u.com/images/logo.svg",
+          category: "main"
+        },
+        {
+          id: "bypass-wifi",
+          title: "FRPFILE Bypass WiFi v1.3.5",
+          description: "เครื่องมือแก้ปัญหาการติดล็อคผ่าน WiFi",
+          url: "https://mega.nz/folder/HBlgVSqQ#uiIZvXue94dQDGTCw8z42w",
+          category: "bypass"
+        },
+        {
+          id: "bypass-sim",
+          title: "FRPFILE Bypass SIM",
+          description: "เครื่องมือแก้ปัญหาการติดล็อค SIM Card",
+          url: "https://mega.nz/folder/iRt2hb4Z#S6FcOGyW3OaBcKWuc8q9zA",
+          category: "bypass"
+        }
+      ];
+
+      let pendingUrl = null;
+
+      function renderTools(filter = "") {
+        const container = document.getElementById('tools-container');
+        container.innerHTML = "";
+        
+        const filtered = tools.filter(t => 
+          t.title.toLowerCase().includes(filter.toLowerCase()) || 
+          t.description.toLowerCase().includes(filter.toLowerCase())
+        );
+
+        filtered.forEach((tool, index) => {
+          const div = document.createElement('div');
+          div.className = "tool-card group relative overflow-hidden rounded-2xl bg-white/5 p-7 cursor-pointer border border-white/5 hover:border-blue-500/50 hover:bg-white/10 transition-all duration-300";
+          div.style.animation = `fadeIn 0.5s ease-out ${0.1 * index}s forwards`;
+          div.style.opacity = "0";
+          div.onclick = () => handleToolClick(tool);
+          
+          div.innerHTML = `
+            <div class="relative z-10 pr-12">
+              <h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">${tool.title}</h3>
+              <p class="text-sm text-white/50 leading-relaxed">${tool.description}</p>
+            </div>
+            <div class="absolute top-1/2 -translate-y-1/2 right-6 opacity-20 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
+                <i data-lucide="chevron-right" class="w-6 h-6 text-blue-500"></i>
+            </div>
+            ${tool.logo ? `<img src="${tool.logo}" class="absolute top-0 right-0 p-4 opacity-[0.05] w-20 h-20 rotate-12 group-hover:scale-110 group-hover:opacity-[0.15] transition-all duration-500">` : ''}
+          `;
+          container.appendChild(div);
+        });
+        lucide.createIcons();
+      }
+
+      function handleToolClick(tool) {
+        if (tool.category === 'bypass') {
+          pendingUrl = tool.url;
+          const modal = document.getElementById('password-modal');
+          modal.classList.remove('hidden');
+          setTimeout(() => document.getElementById('password-input').focus(), 100);
+        } else {
+          window.open(tool.url, '_blank');
+        }
+      }
+
+      function closeModal() {
+        document.getElementById('password-modal').classList.add('hidden');
+        document.getElementById('password-input').value = "";
+      }
+
+      function verifyPassword() {
+        const pass = document.getElementById('password-input').value;
+        if (pass === "010867") {
+          window.open(pendingUrl, '_blank');
+          closeModal();
+        } else {
+          const modal = document.querySelector('.modal-animate');
+          modal.classList.add('shake');
+          setTimeout(() => modal.classList.remove('shake'), 500);
+          alert("รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่");
+        }
+      }
+
+      document.getElementById('search-input').oninput = (e) => renderTools(e.target.value);
+
+      // Handle Enter key in modal
+      document.getElementById('password-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') verifyPassword();
+      });
+
+      // Initialize
+      lucide.createIcons();
+      renderTools();
+    </script>
+    
+    <style>
+      .shake {
+        animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+      }
+      @keyframes shake {
+        10%, 90% { transform: translate3d(-1px, 0, 0); }
+        20%, 80% { transform: translate3d(2px, 0, 0); }
+        30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+        40%, 60% { transform: translate3d(4px, 0, 0); }
+      }
+    </style>
   </body>
 </html>
